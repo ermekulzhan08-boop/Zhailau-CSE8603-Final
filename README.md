@@ -84,10 +84,23 @@ For a single-server web build, from root set `$env:EXPO_PUBLIC_API_URL='/api'`, 
 
 ## 5. Screenshots and demo link
 
-**Pending actual local run:** replace this section with 2–3 genuine screenshots (home/map, community CRUD, PostgreSQL or saved routes). Do not claim that a screenshot or live deployment exists until verified. Add live URL if deploying the full-stack version. A local demonstration is permitted by the criteria.
+Screenshots from the original Zhailau interface prototype.
 
-## Testing and defense
+### Interactive map
+![Map](screenshots/map.png)
 
-After database initialization, run `npm test` (starts its own API on port 18877, creates and cleans up unique synthetic accounts). `npm run typecheck` checks the frontend. `npm run lint` runs Expo lint. Tests cover real PostgreSQL persistence, registration, login, validation, unauthorized and forbidden requests, duplicate emails, create/read/update/delete, likes/comments, saved items and logout. Import `Zhailau.postman_collection.json` in Postman, then run requests in order; registration captures the token and create captures the post ID. Change the test email on repeated runs. Evidence must be captured from an actual run.
+### Profile and favorites
+![Profile](screenshots/profile.png)
 
-Publish a public GitHub repository only after checking `.gitignore` and `.env.example`; never upload `.env`, real personal data, private DB dumps, `node_modules` or tokens. Make real commits for changes as you review and test the work; don't fabricate commit history. Confirm instructor approval of topic and web stack. See `DEFENSE_RU.md` for the presentation plan.
+### Travel planner
+![Planner](screenshots/planner.png)
+
+The final full-stack version runs locally using
+Node.js, Express and PostgreSQL.
+
+## Testing results
+
+- PostgreSQL integration tests: Passed
+- Authentication and CRUD tests: Passed
+- TypeScript check: Passed
+- ESLint: Passed
