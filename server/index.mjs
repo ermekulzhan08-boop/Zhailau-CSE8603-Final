@@ -1,0 +1,22 @@
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import {resolve} from 'node:path';
+import {existsSync} from 'node:fs';
+import {query,pool} from './db/pool.mjs';
+import {authRoutes} from './routes/auth.mjs';
+import {postsRoutes} from './routes/posts.mjs';
+import {savedRoutes} from './routes/saved.mjs';
+import {aiRoutes} from './routes/ai.mjs';
+import {wrap,fail,errorHandler} from './middleware/http.mjs';
+const app=express();app.disable('x-powered-by');
+const origins=new Set((process.env.CORS_ORIGINS||'http://localhost:8081,http://127.0.0.1:8081,http://localhost:5173,http://127.0.0.1:5173').split(',').map(x=>x.trim()));
+app.use(cors({origin(origin,cb){if(!origin||origins.has(origin))return cb(null,true);cb(fail(403,'Origin not allowed.'));},methods:['GET','POST','PUT','PATCH','DELETE','OPTIONS'],allowedHeaders:['Content-Type','Authorization']}));
+app.use(express.json({limit:'5mb'}));app.use((req,res,next)=>{res.set('X-Content-Type-Options','nosniff');if(req.path.startsWith('/api/'))res.set('Cache-Control','no-store');next();});
+app.get('/api/health',wrap(async(req,res)=>{await query('SELECT 1');res.json({ok:true,database:'postgresql',ai:!!(process.env.OPENAI_API_KEY&&process.env.OPENAI_MODEL)});}));
+app.use('/api/auth',authRoutes);app.use('/api/posts',postsRoutes);app.use('/api/saved',savedRoutes);app.use('/api/ai',aiRoutes);
+app.use('/api',(_req,_res,next)=>next(fail(404,'Не найдено.')));
+const webRoot=resolve('dist');if(existsSync(resolve(webRoot,'index.html'))){app.use(express.static(webRoot));app.get('*',(req,res,next)=>{if(req.path.includes('.'))return next(fail(404,'Not found'));res.sendFile(resolve(webRoot,'index.html'));});}
+app.use((_req,_res,next)=>next(fail(404,'Не найдено.')));app.use(errorHandler);
+await query('SELECT 1');const server=app.listen(Number(process.env.PORT||8787),process.env.HOST||'127.0.0.1',()=>console.log('Zhailau API ready on port '+(process.env.PORT||8787)));
+for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close(()=>pool.end().finally(()=>process.exit(0))));

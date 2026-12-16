@@ -1,0 +1,42 @@
+{
+  "tabs": {
+    "home": "Home",
+    "map": "Map",
+    "explore": "Explore"
+  },
+  "common": {
+    "language": "Language",
+    "russian": "Russian",
+    "english": "English",
+    "save": "Save",
+    "cancel": "Cancel",
+    "search": "Search",
+    "loading": "Loading...",
+    "back": "Back",
+    "error": "An error occurred"
+  },
+  "categories": {
+    "nature": "Nature",
+    "history": "History",
+    "culture": "Culture",
+    "architecture": "Architecture",
+    "cafes": "Cafes",
+    "restaurants": "Restaurants"
+  },
+  "auth": {
+    "welcome": "Welcome to Zhailau",
+    "login": "Log in",
+    "register": "Sign up",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "logout": "Log out"
+  },
+  "place": {
+    "about": "About this place",
+    "interesting": "Interesting facts",
+    "photos": "Photos",
+    "reviews": "Reviews",
+    "findOnMap": "Find on map"
+  }
+}

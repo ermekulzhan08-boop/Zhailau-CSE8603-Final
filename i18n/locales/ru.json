@@ -1,0 +1,42 @@
+{
+  "tabs": {
+    "home": "Главная",
+    "map": "Карта",
+    "explore": "Исследовать"
+  },
+  "common": {
+    "language": "Язык",
+    "russian": "Русский",
+    "english": "Английский",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "search": "Поиск",
+    "loading": "Загрузка...",
+    "back": "Назад",
+    "error": "Произошла ошибка"
+  },
+  "categories": {
+    "nature": "Природа",
+    "history": "История",
+    "culture": "Культура",
+    "architecture": "Архитектура",
+    "cafes": "Кафе",
+    "restaurants": "Рестораны"
+  },
+  "auth": {
+    "welcome": "Добро пожаловать в Zhailau",
+    "login": "Войти",
+    "register": "Зарегистрироваться",
+    "email": "Электронная почта",
+    "password": "Пароль",
+    "name": "Имя",
+    "logout": "Выйти"
+  },
+  "place": {
+    "about": "О месте",
+    "interesting": "Интересные факты",
+    "photos": "Фотографии",
+    "reviews": "Отзывы",
+    "findOnMap": "Найти на карте"
+  }
+}

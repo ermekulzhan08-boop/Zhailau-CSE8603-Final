@@ -1,0 +1,8 @@
+import {Router} from 'express';
+import {query} from '../db/pool.mjs';
+import {wrap,requireAuth,fail} from '../middleware/http.mjs';
+export const savedRoutes=Router();savedRoutes.use(requireAuth);
+savedRoutes.get('/',wrap(async(req,res)=>{const {rows}=await query('SELECT kind,data FROM saved_items WHERE user_id=$1 ORDER BY created_at',[req.user.id]);res.json({favorites:rows.filter(r=>r.kind==='favorites').map(r=>r.data),plans:rows.filter(r=>r.kind==='plans').map(r=>r.data)});}));
+function params(req){const {kind,id}=req.params;if(!['favorites','plans'].includes(kind)||!id||id.length>160)throw fail(400,'Некорректный тип или ID.');return [req.user.id,kind,id];}
+savedRoutes.put('/:kind/:id',wrap(async(req,res)=>{const keys=params(req),b=req.body;if(!b||Array.isArray(b)||typeof b!=='object'||b.id!==keys[2]||JSON.stringify(b).length>200000)throw fail(400,'Некорректные данные.');if(keys[1]==='favorites'&&(typeof b.name!=='string'||!Number.isFinite(b.latitude)||!Number.isFinite(b.longitude)))throw fail(400,'Некорректное место.');if(keys[1]==='plans'&&(!Array.isArray(b.stops)||typeof b.request!=='string'||!Number.isFinite(b.budget)||!Number.isFinite(b.total)||!Number.isFinite(b.duration)))throw fail(400,'Некорректный план.');await query('INSERT INTO saved_items(user_id,kind,item_id,data) VALUES($1,$2,$3,$4::jsonb) ON CONFLICT(user_id,kind,item_id) DO UPDATE SET data=EXCLUDED.data',[...keys,JSON.stringify(b)]);res.json({ok:true});}));
+savedRoutes.delete('/:kind/:id',wrap(async(req,res)=>{const result=await query('DELETE FROM saved_items WHERE user_id=$1 AND kind=$2 AND item_id=$3',params(req));if(!result.rowCount)throw fail(404,'Не найдено.');res.status(204).end();}));

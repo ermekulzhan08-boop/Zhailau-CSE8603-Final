@@ -1,0 +1,1 @@
+{"name":"zhailau-api","version":"1.0.0","private":true,"type":"module","engines":{"node":">=20"},"dependencies":{"bcrypt":"^6.0.0","cors":"^2.8.5","dotenv":"^16.4.7","express":"^4.21.2","pg":"^8.13.3"}}
